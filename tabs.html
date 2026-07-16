@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tabs UI</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI, Arial, sans-serif;
+}
+
+body{
+    background:#f3f4f6;
+    padding:40px;
+}
+
+.container{
+    width:900px;
+    margin:auto;
+}
+
+/* ===== Tabs ===== */
+
+.tab-header{
+    display:flex;
+    align-items:flex-end;
+    border-bottom:2px solid #d1d5db;
+}
+
+.tab{
+    padding:12px 28px;
+    cursor:pointer;
+    background:#eceff3;
+    border:2px solid #d1d5db;
+    border-bottom:none;
+    border-radius:10px 10px 0 0;
+    margin-right:4px;
+    color:#555;
+    font-weight:600;
+    transition:.25s;
+    position:relative;
+    top:2px;
+}
+
+.tab:hover{
+    background:#e2e8f0;
+}
+
+.tab.active{
+    background:#ffffff;
+    color:#2563eb;
+    border-color:#d1d5db;
+    z-index:2;
+}
+
+/* ===== Content ===== */
+
+.tab-content{
+    display:none;
+    background:#fff;
+    border:2px solid #d1d5db;
+    border-top:none;
+    padding:30px;
+    border-radius:0 0 10px 10px;
+}
+
+.tab-content.active{
+    display:block;
+}
+
+/* Demo Cards */
+
+.cards{
+    display:flex;
+    gap:20px;
+    margin-top:20px;
+}
+
+.card{
+    flex:1;
+    background:#f8fafc;
+    border:1px solid #e5e7eb;
+    border-radius:10px;
+    padding:20px;
+    text-align:center;
+}
+
+.card h3{
+    color:#666;
+}
+
+.card p{
+    font-size:30px;
+    color:#2563eb;
+    margin-top:10px;
+    font-weight:bold;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+th,td{
+    border:1px solid #ddd;
+    padding:12px;
+    text-align:center;
+}
+
+th{
+    background:#2563eb;
+    color:#fff;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="tab-header">
+
+        <div class="tab active" data-tab="dashboard">
+            Dashboard
+        </div>
+
+        <div class="tab" data-tab="reports">
+            Reports
+        </div>
+
+    </div>
+
+    <div id="dashboard" class="tab-content active">
+
+        <h2>Dashboard</h2>
+
+        <div class="cards">
+            <div class="card">
+                <h3>Students</h3>
+                <p>150</p>
+            </div>
+
+            <div class="card">
+                <h3>Attendance</h3>
+                <p>96%</p>
+            </div>
+
+            <div class="card">
+                <h3>Reports</h3>
+                <p>24</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="reports" class="tab-content">
+
+        <h2>Reports</h2>
+
+        <table>
+            <tr>
+                <th>Date</th>
+                <th>Present</th>
+                <th>Absent</th>
+            </tr>
+
+            <tr>
+                <td>01 Jul</td>
+                <td>145</td>
+                <td>5</td>
+            </tr>
+
+            <tr>
+                <td>02 Jul</td>
+                <td>148</td>
+                <td>2</td>
+            </tr>
+
+            <tr>
+                <td>03 Jul</td>
+                <td>147</td>
+                <td>3</td>
+            </tr>
+        </table>
+
+    </div>
+
+</div>
+
+<script>
+
+// Get all tabs
+var tabs = document.querySelectorAll(".tab");
+
+// Get all tab contents
+var contents = document.querySelectorAll(".tab-content");
+
+// Add click event to each tab
+for (var i = 0; i < tabs.length; i++) {
+
+    tabs[i].addEventListener("click", function () {
+
+        // Remove active class from all tabs
+        for (var j = 0; j < tabs.length; j++) {
+            tabs[j].classList.remove("active");
+        }
+
+        // Hide all tab contents
+        for (var k = 0; k < contents.length; k++) {
+            contents[k].classList.remove("active");
+        }
+
+        // Activate clicked tab
+        this.classList.add("active");
+
+        // Get the tab id from data-tab attribute
+        var tabId = this.getAttribute("data-tab");
+
+        // Show corresponding content
+        document.getElementById(tabId).classList.add("active");
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
